@@ -1,0 +1,22 @@
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+
+class LeavePage:
+    def __init__(self, driver):
+        self.driver = driver
+        self.leave_menu = (By.XPATH, "//*[@id='app']/div[1]/div[1]/aside/nav/div[2]/ul/li[3]/a/span")
+        self.employee_name = (By.XPATH, "//*[@id='app']/div[1]/div[2]/div[2]/div/div[1]/div[2]/form/div[2]/div/div[1]/div/div[2]/div/div/input")
+        self.leave_type = (By.XPATH, "//*[@id='app']/div[1]/div[2]/div[2]/div/div[1]/div[2]/form/div[1]/div/div[4]/div/div[2]/div/div/div[1]")
+        self.from_date = (By.XPATH, "(//input[@placeholder='yyyy-mm-dd'])[1]")
+        self.to_date = (By.XPATH, "(//input[@placeholder='yyyy-mm-dd'])[2]")
+        self.assign_button = (By.XPATH, "//button[normalize-space()='Assign']")
+        self.success_msg = (By.XPATH, "//div[@role='alert' and contains(., 'Successfully Assigned')]")
+
+    def assign_leave(self, emp_name):
+        self.driver.find_element(*self.leave_menu).click()
+        WebDriverWait(self.driver, 10).until(EC.visibility_of_element_located(self.employee_name)).send_keys(emp_name)
+        self.driver.find_element(*self.leave_type).click()
+        self.driver.find_element(*self.from_date).send_keys("2024-10-15")
+        self.driver.find_element(*self.to_date).send_keys("2024-10-16")
+        self.driver.find_element(*self.assign_button).click()

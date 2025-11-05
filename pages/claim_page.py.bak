@@ -1,0 +1,18 @@
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+
+class ClaimPage:
+    def __init__(self, driver):
+        self.driver = driver
+        self.claim_menu = (By.XPATH, "//*[@id='app']/div[1]/div[1]/aside/nav/div[2]/ul/li[11]/a")
+        self.create_button = (By.XPATH, "//button[normalize-space()='Create']")
+        self.claim_type = (By.XPATH, "(//div[contains(@class,'oxd-select-text-input')])[1]")
+        self.amount_field = (By.XPATH, "//input[@placeholder='Type here']")
+        self.submit_button = (By.XPATH, "//div[@role='alert' and contains(., 'Successfully Saved')]")
+
+    def create_claim(self, amount):
+        self.driver.find_element(*self.claim_menu).click()
+        WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable(self.create_button)).click()
+        self.driver.find_element(*self.claim_type).click()
+        self.driver.find_element(*self.amount_field).send_keys(amount)
